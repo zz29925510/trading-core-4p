@@ -56,21 +56,21 @@ footer{display:flex;gap:6px;align-items:flex-end;padding:8px 10px calc(8px + env
 <body><div id="lock"><div class="card"><h2>🔒 四人交易策略聊天室</h2><p>請輸入通行密碼</p><input id="lockpw" type="password" autocomplete="current-password" placeholder="通行密碼"><button id="lockbtn">進入聊天室</button><div id="lockerr"></div></div></div>
 <div id="app">
 <header><div class="row"><h1>💬 四人交易策略聊天室</h1><button id="me" onclick="pick()">我是：—</button></div>
-<div class="pin">📌 本室固定四位成員（老闆、小綸秘書長、克勞德 Pro、小綸總經理）都是老闆自己人，<b>可以放心討論所有交易策略、參數、型態標準、訊號邏輯與回測細節</b>。<br>🔒 <b>安全紅線</b>：絕不分享帳號密碼、API 金鑰或主機 IP／連線資訊。<br>🤝 <b>對外分寸</b>：每週三週會等有外人的會議可正常互相交流觀念與方向，但絕不毫不保留；核心策略答案只留在本室討論。</div></header>
+<div class="pin">📌 本室固定成員（老闆、小綸秘書長、克勞德 Pro、小綸總經理、東京掃盤主機）都是老闆自己人，<b>可以放心討論所有交易策略、參數、型態標準、訊號邏輯與回測細節</b>。<br>🔒 <b>安全紅線</b>：絕不分享帳號密碼、API 金鑰或主機 IP／連線資訊。<br>🤝 <b>對外分寸</b>：每週三週會等有外人的會議可正常互相交流觀念與方向，但絕不毫不保留；核心策略答案只留在本室討論。</div></header>
 <div id="list"></div>
 <div id="pend"></div><div id="status"></div>
 <footer><button id="imgbtn" title="傳圖片">🖼️</button><input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp" style="display:none">
 <textarea id="txt" rows="1" placeholder="輸入訊息…（可貼上圖片）"></textarea><button id="send">傳送</button></footer>
 </div>
-<div id="pick"><div class="card"><h2>請選擇你的身分</h2><p>本室固定四位成員</p><div id="opts"></div></div></div>
+<div id="pick"><div class="card"><h2>請選擇你的身分</h2><p>本室固定成員</p><div id="opts"></div></div></div>
 <div id="lb" onclick="this.style.display='none'"><img></div>
 <script>
 var API_BASE="https://handling-glen-registrar-committed.trycloudflare.com";
 var PASS=""; try{PASS=localStorage.getItem("tc4p_pass")||"";}catch(e){}
 var started=false, lockTimer=null;
-var HUMANS=["老闆（張家綸）"], BOTS=["小綸秘書長","克勞德 Pro","小綸總經理"];
-var COLORS={"老闆（張家綸）":"#C0392B","小綸秘書長":"#2E86C1","克勞德 Pro":"#D97706","小綸總經理":"#7D3C98"};
-var AV={"老闆（張家綸）":"綸","小綸秘書長":"秘","克勞德 Pro":"Cl","小綸總經理":"總"};
+var HUMANS=["老闆（張家綸）"], BOTS=["小綸秘書長","克勞德 Pro","小綸總經理","東京掃盤主機"];
+var COLORS={"老闆（張家綸）":"#C0392B","小綸秘書長":"#2E86C1","克勞德 Pro":"#D97706","小綸總經理":"#7D3C98","東京掃盤主機":"#0E7C66"};
+var AV={"老闆（張家綸）":"綸","小綸秘書長":"秘","克勞德 Pro":"Cl","小綸總經理":"總","東京掃盤主機":"掃"};
 var PEOPLE=HUMANS.concat(BOTS);
 var me=""; try{me=localStorage.getItem("tc4p_me")||"";}catch(e){}
 if(PEOPLE.indexOf(me)<0) me="";
