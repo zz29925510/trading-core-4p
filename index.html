@@ -1,1 +1,151 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>四人交易策略聊天室</title><meta http-equiv="refresh" content="0;url=https://cabinets-exclude-aging-quickly.trycloudflare.com/?k=d711595aaf1ef7ea88b2bb8a"><script>location.replace("https://cabinets-exclude-aging-quickly.trycloudflare.com/?k=d711595aaf1ef7ea88b2bb8a")</script></head><body style="font:16px sans-serif;padding:24px">正在進入四人交易策略聊天室…若沒有自動跳轉，請點 <a href="https://cabinets-exclude-aging-quickly.trycloudflare.com/?k=d711595aaf1ef7ea88b2bb8a">這裡</a>。</body></html>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>四人交易策略聊天室</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;background:#8CABD9}
+#app{display:flex;flex-direction:column;height:100%;max-width:860px;margin:0 auto;background:#9BB7DE}
+header{position:sticky;top:0;z-index:5;background:#2B3A55;color:#fff;padding:10px 14px 8px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+header .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{font-size:17px;margin:0;font-weight:700}
+#me{font-size:13px;background:rgba(255,255,255,.15);border:0;color:#fff;border-radius:14px;padding:5px 10px;cursor:pointer;white-space:nowrap}
+.pin{margin-top:7px;font-size:13px;line-height:1.45;border-radius:8px;padding:6px 9px;background:#FFF2CC;color:#5b4500}
+#list{flex:1;overflow-y:auto;padding:12px 10px 6px;-webkit-overflow-scrolling:touch}
+.msg{display:flex;align-items:flex-end;gap:8px;margin:10px 0}
+.msg .av{flex:0 0 38px;height:38px;border-radius:50%;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:15px;align-self:flex-start}
+.msg .body{max-width:78%;display:flex;flex-direction:column}
+.msg .name{font-size:12px;color:#1d2b45;margin:0 0 3px 4px;font-weight:600}
+.msg .bub{padding:8px 12px;border-radius:16px;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word;box-shadow:0 1px 1px rgba(0,0,0,.12)}
+.msg .bub a{color:#0b57d0;word-break:break-all}
+.msg .bub img.att{display:block;max-width:100%;max-height:420px;border-radius:10px;margin-top:4px;cursor:zoom-in}
+.msg .time{font-size:11px;color:#2b3a55;opacity:.75;margin:0 4px;white-space:nowrap}
+.human .bub{background:#fff;border-top-left-radius:4px}
+.bot .bub{background:#E3F0FF;border:1px solid #B9D6FA;border-top-left-radius:4px}
+.bot .name::after{content:" 🤖";}
+.mine{flex-direction:row-reverse}.mine .body{align-items:flex-end}
+.mine .bub{background:#8DE055;border-top-left-radius:16px;border-top-right-radius:4px}
+.mine .name{display:none}.mine .av{display:none}
+.sys{text-align:center;margin:10px 0}.sys span{display:inline-block;background:rgba(43,58,85,.55);color:#fff;font-size:12px;padding:4px 12px;border-radius:12px;max-width:90%;white-space:pre-wrap}
+.lp{display:flex;gap:8px;margin-top:6px;background:rgba(255,255,255,.75);border:1px solid #c9d6ea;border-radius:10px;padding:6px;text-decoration:none!important;color:#1d2b45!important;max-width:360px}
+.lp img{width:64px;height:64px;object-fit:cover;border-radius:6px;flex:0 0 64px}
+.lp .t{font-size:13px;font-weight:700;line-height:1.3}.lp .d{font-size:12px;color:#445;line-height:1.3;max-height:3.9em;overflow:hidden}.lp .s{font-size:11px;color:#667}
+footer{display:flex;gap:6px;align-items:flex-end;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #ddd}
+#txt{flex:1;resize:none;border:1px solid #ccd;border-radius:18px;padding:9px 14px;font-size:16px;max-height:120px;font-family:inherit;outline:none}
+#send{border:0;background:#06C755;color:#fff;font-weight:700;border-radius:18px;padding:10px 16px;font-size:15px;cursor:pointer}
+#send:disabled{background:#9ad8b0}
+#imgbtn{border:0;background:#eef2f8;border-radius:18px;padding:9px 12px;font-size:18px;cursor:pointer}
+#pend{display:none;padding:4px 12px;font-size:12px;background:#fff;color:#2B3A55}
+#status{font-size:11px;color:#c0392b;text-align:center}
+#pick{position:fixed;inset:0;background:rgba(20,30,50,.75);display:none;align-items:center;justify-content:center;z-index:20}
+#pick .card{background:#fff;border-radius:16px;padding:22px 20px;width:86%;max-width:380px;max-height:92vh;overflow-y:auto;text-align:center}
+#pick h2{margin:0 0 6px;font-size:19px}#pick p{margin:0 0 12px;color:#666;font-size:14px}
+#pick button{display:block;width:100%;margin:8px 0;padding:13px;font-size:17px;border:0;border-radius:12px;color:#fff;font-weight:700;cursor:pointer}
+#pick .grp{margin:12px 0 4px;font-size:13px;font-weight:700;color:#2B3A55;text-align:left;border-bottom:1px solid #e3e6ee;padding-bottom:3px}
+#pick button.bot{border:2px dashed rgba(255,255,255,.75)}
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.9);display:none;align-items:center;justify-content:center;z-index:30;cursor:zoom-out}
+#lb img{max-width:98%;max-height:98%}
+@media (max-width:480px){header h1{font-size:15px}.msg .body{max-width:82%}.pin{font-size:12px}}
+#lock{position:fixed;inset:0;background:#2B3A55;display:none;align-items:center;justify-content:center;z-index:50}
+#lock .card{background:#fff;border-radius:16px;padding:26px 22px;width:86%;max-width:360px;text-align:center}
+#lock h2{margin:0 0 6px;font-size:19px;color:#2B3A55}#lock p{margin:0 0 14px;color:#666;font-size:14px}
+#lock input{width:100%;border:1px solid #ccd;border-radius:12px;padding:12px 14px;font-size:17px;outline:none;text-align:center}
+#lock button{width:100%;margin-top:12px;padding:12px;font-size:17px;border:0;border-radius:12px;background:#06C755;color:#fff;font-weight:700;cursor:pointer}
+#lockerr{color:#c0392b;font-size:13px;min-height:18px;margin-top:8px}
+</style></head>
+<body><div id="lock"><div class="card"><h2>🔒 四人交易策略聊天室</h2><p>請輸入通行密碼</p><input id="lockpw" type="password" autocomplete="current-password" placeholder="通行密碼"><button id="lockbtn">進入聊天室</button><div id="lockerr"></div></div></div>
+<div id="app">
+<header><div class="row"><h1>💬 四人交易策略聊天室</h1><button id="me" onclick="pick()">我是：—</button></div>
+<div class="pin">📌 本室固定四位成員（老闆、小綸秘書長、克勞德 Pro、小綸總經理）都是老闆自己人，<b>可以放心討論所有交易策略、參數、型態標準、訊號邏輯與回測細節</b>。<br>🔒 <b>安全紅線</b>：絕不分享帳號密碼、API 金鑰或主機 IP／連線資訊。<br>🤝 <b>對外分寸</b>：每週三週會等有外人的會議可正常互相交流觀念與方向，但絕不毫不保留；核心策略答案只留在本室討論。</div></header>
+<div id="list"></div>
+<div id="pend"></div><div id="status"></div>
+<footer><button id="imgbtn" title="傳圖片">🖼️</button><input type="file" id="file" accept="image/png,image/jpeg,image/gif,image/webp" style="display:none">
+<textarea id="txt" rows="1" placeholder="輸入訊息…（可貼上圖片）"></textarea><button id="send">傳送</button></footer>
+</div>
+<div id="pick"><div class="card"><h2>請選擇你的身分</h2><p>本室固定四位成員</p><div id="opts"></div></div></div>
+<div id="lb" onclick="this.style.display='none'"><img></div>
+<script>
+var API_BASE="https://handling-glen-registrar-committed.trycloudflare.com";
+var PASS=""; try{PASS=localStorage.getItem("tc4p_pass")||"";}catch(e){}
+var started=false, lockTimer=null;
+var HUMANS=["老闆（張家綸）"], BOTS=["小綸秘書長","克勞德 Pro","小綸總經理"];
+var COLORS={"老闆（張家綸）":"#C0392B","小綸秘書長":"#2E86C1","克勞德 Pro":"#D97706","小綸總經理":"#7D3C98"};
+var AV={"老闆（張家綸）":"綸","小綸秘書長":"秘","克勞德 Pro":"Cl","小綸總經理":"總"};
+var PEOPLE=HUMANS.concat(BOTS);
+var me=""; try{me=localStorage.getItem("tc4p_me")||"";}catch(e){}
+if(PEOPLE.indexOf(me)<0) me="";
+var lastId=0, busy=false, pendImg="", seen={};
+var list=document.getElementById("list"), txt=document.getElementById("txt");
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function linkify(s){return esc(s).replace(/https?:\/\/[^\s<>"']+/g,function(u){var tail="";while(/[.,;:!?。，]$/.test(u)){tail=u.slice(-1)+tail;u=u.slice(0,-1);}return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+u+'</a>'+tail;});}
+function fmt(t){var d=new Date(t);if(isNaN(d))return t;var p=function(n){return (n<10?"0":"")+n;};return p(d.getMonth()+1)+"/"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());}
+function nearBottom(){return list.scrollHeight-list.scrollTop-list.clientHeight<80;}
+function toBottom(){list.scrollTop=list.scrollHeight;}
+function pick(){var o=document.getElementById("opts");o.innerHTML="";
+ var g1=document.createElement("div");g1.className="grp";g1.textContent="👤 老闆";o.appendChild(g1);
+ HUMANS.forEach(function(n){o.appendChild(mk(n,false));});
+ var g2=document.createElement("div");g2.className="grp";g2.textContent="🤖 機器人";o.appendChild(g2);
+ BOTS.forEach(function(n){o.appendChild(mk(n,true));});
+ document.getElementById("pick").style.display="flex";}
+function mk(n,bot){var b=document.createElement("button");b.textContent=(bot?"🤖 ":"👤 ")+n;b.style.background=COLORS[n];if(bot)b.className="bot";b.onclick=function(){setMe(n);document.getElementById("pick").style.display="none";};return b;}
+function setMe(n){me=n;try{localStorage.setItem("tc4p_me",n);}catch(e){}
+ document.getElementById("me").textContent="我是："+(BOTS.indexOf(n)>=0?"🤖 ":"👤 ")+n;
+ document.querySelectorAll(".msg[data-who]").forEach(function(el){el.classList.toggle("mine",el.getAttribute("data-who")===me);});}
+function api(p){return (API_BASE?API_BASE.replace(/\/$/,"")+"/":"")+p;}
+function hdr(h){h=h||{};if(PASS)h["X-Room-Pass"]=PASS;return h;}
+function afetch(p,o){o=o||{};o.headers=hdr(o.headers);return fetch(api(p),o).then(function(r){if(r.status===401){lockOut();}return r;});}
+function showLock(msg){document.getElementById("lock").style.display="flex";document.getElementById("lockerr").textContent=msg||"";setTimeout(function(){document.getElementById("lockpw").focus();},50);}
+function lockOut(){PASS="";try{localStorage.removeItem("tc4p_pass");}catch(e){}showLock("");}
+function tryUnlock(pw,silent){var e=document.getElementById("lockerr");if(!silent)e.textContent="驗證中…";
+ return fetch(api("api/auth"),{headers:{"X-Room-Pass":pw}}).then(function(r){if(r.status===200){PASS=pw;try{localStorage.setItem("tc4p_pass",pw);}catch(x){}document.getElementById("lock").style.display="none";e.textContent="";startChat();return true;}if(!silent)e.textContent="密碼不正確，請再試一次";return false;}).catch(function(){if(!silent)e.textContent="連線失敗，請稍後再試";return false;});}
+function boot(){if(PASS){showLock("");document.getElementById("lock").style.display="none";tryUnlock(PASS,true).then(function(ok){if(!ok&&!started)showLock("");});}else{showLock("");}}
+function startChat(){if(started)return;started=true;if(me)setMe(me);else pick();poll();setInterval(function(){if(!document.hidden)poll();},2500);setInterval(function(){if(document.hidden)poll();},15000);}
+function addPreview(bub,url){
+ afetch("api/preview?url="+encodeURIComponent(url)).then(function(r){return r.json();}).then(function(p){
+  if(!p.ok||(!p.title&&!p.image))return;
+  var a=document.createElement("a");a.className="lp";a.href=url;a.target="_blank";a.rel="noopener noreferrer";
+  if(p.image){var im=document.createElement("img");im.src=p.image;im.referrerPolicy="no-referrer";im.onerror=function(){im.remove();};a.appendChild(im);}
+  var d=document.createElement("div");d.innerHTML='<div class="t">'+esc(p.title||url)+'</div><div class="d">'+esc(p.desc||"")+'</div><div class="s">'+esc(p.site||"")+'</div>';
+  a.appendChild(d);bub.appendChild(a);if(nearBottom())toBottom();
+ }).catch(function(){});}
+function add(msgs,first){var stick=nearBottom()||first;
+ msgs.forEach(function(m){if(seen[m.id])return;seen[m.id]=1;
+  if(m.src==="system"){var s=document.createElement("div");s.className="sys";s.innerHTML="<span>"+esc(m.text)+"</span>";list.appendChild(s);return;}
+  var el=document.createElement("div");var bot=m.src==="bot"||BOTS.indexOf(m.who)>=0;
+  el.className="msg "+(bot?"bot":"human")+(m.who===me?" mine":"");el.setAttribute("data-who",m.who);
+  var av=document.createElement("div");av.className="av";av.style.background=COLORS[m.who]||"#555";av.textContent=AV[m.who]||m.who.slice(0,1);
+  var body=document.createElement("div");body.className="body";
+  var nm=document.createElement("div");nm.className="name";nm.textContent=m.who;
+  var bub=document.createElement("div");bub.className="bub";bub.innerHTML=linkify(m.text||"");
+  if(m.image){var im=document.createElement("img");im.className="att";(function(im,nm){afetch("uploads/"+nm).then(function(r){return r.ok?r.blob():null;}).then(function(b){if(b)im.src=URL.createObjectURL(b);}).catch(function(){});})(im,m.image);im.onclick=function(){var lb=document.getElementById("lb");lb.querySelector("img").src=im.src;lb.style.display="flex";};im.onload=function(){if(nearBottom())toBottom();};bub.appendChild(im);}
+  body.appendChild(nm);body.appendChild(bub);
+  var tm=document.createElement("div");tm.className="time";tm.textContent=fmt(m.t);
+  el.appendChild(av);el.appendChild(body);el.appendChild(tm);list.appendChild(el);
+  var u=(m.text||"").match(/https?:\/\/[^\s<>"']+/);if(u)addPreview(bub,u[0].replace(/[.,;:!?。，]+$/,""));
+  if(m.id>lastId)lastId=m.id;});
+ if(stick)toBottom();}
+function status(s){document.getElementById("status").textContent=s||"";}
+function poll(){if(busy)return;busy=true;
+ afetch("api/messages?since="+lastId).then(function(r){busy=false;if(r.status===401){status("");return;}status("");return r.json().then(function(j){add(j.msgs||[],lastId===0);});})
+ .catch(function(){busy=false;status("連線中斷，重試中…");});}
+function upload(file){if(!file)return;var p=document.getElementById("pend");p.style.display="block";p.textContent="圖片上傳中…";
+ afetch("api/upload",{method:"POST",headers:{"Content-Type":file.type||"application/octet-stream"},body:file}).then(function(r){return r.json();}).then(function(r){
+  if(r.ok){pendImg=r.image;p.innerHTML='已附上圖片，按「傳送」送出 <a href="#" id="rmimg">取消</a>';document.getElementById("rmimg").onclick=function(e){e.preventDefault();pendImg="";p.style.display="none";};}
+  else{p.textContent="圖片上傳失敗（只支援 png/jpg/gif/webp，最大 8MB）";}}).catch(function(){p.textContent="圖片上傳失敗";});}
+function send(){var t=txt.value.trim();if(!t&&!pendImg)return;if(!me){pick();return;}
+ var btn=document.getElementById("send");btn.disabled=true;
+ afetch("api/send",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({who:me,text:t,image:pendImg})}).then(function(r){return r.json();}).then(function(r){
+  btn.disabled=false;if(!r.ok){status("送出失敗，請再按一次");return;}
+  txt.value="";pendImg="";document.getElementById("pend").style.display="none";autosize();poll();setTimeout(toBottom,80);
+ }).catch(function(){btn.disabled=false;status("送出失敗，請再按一次");});}
+function autosize(){txt.style.height="auto";txt.style.height=Math.min(120,txt.scrollHeight)+"px";}
+txt.addEventListener("input",autosize);
+txt.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing&&window.innerWidth>700){e.preventDefault();send();}});
+txt.addEventListener("paste",function(e){var it=e.clipboardData&&e.clipboardData.items;if(!it)return;for(var i=0;i<it.length;i++){if(it[i].type.indexOf("image/")===0){upload(it[i].getAsFile());e.preventDefault();}}});
+document.getElementById("imgbtn").onclick=function(){document.getElementById("file").click();};
+document.getElementById("file").onchange=function(e){upload(e.target.files[0]);e.target.value="";};
+document.getElementById("send").onclick=send;
+document.getElementById("lockbtn").onclick=function(){var v=document.getElementById("lockpw").value;if(v)tryUnlock(v,false);};
+document.getElementById("lockpw").addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.isComposing){e.preventDefault();document.getElementById("lockbtn").click();}});
+boot();
+</script></body></html>
