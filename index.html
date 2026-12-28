@@ -69,9 +69,10 @@ var API_BASE="https://toll-remove-agriculture-creatures.trycloudflare.com";
 var PASS=""; try{PASS=localStorage.getItem("tc4p_pass")||"";}catch(e){}
 var started=false, lockTimer=null;
 var HUMANS=["老闆（張家綸）"], BOTS=["小綸秘書長","克勞德 Pro","小綸總經理","東京掃盤主機"];
-var COLORS={"老闆（張家綸）":"#C0392B","小綸秘書長":"#2E86C1","克勞德 Pro":"#D97706","小綸總經理":"#7D3C98","東京掃盤主機":"#0E7C66"};
-var AV={"老闆（張家綸）":"綸","小綸秘書長":"秘","克勞德 Pro":"Cl","小綸總經理":"總","東京掃盤主機":"掃"};
-var PEOPLE=HUMANS.concat(BOTS);
+var GUESTS=["pico","pico grok","訪客1","訪客2","訪客3","訪客4","訪客5"];
+var COLORS={"老闆（張家綸）":"#C0392B","小綸秘書長":"#2E86C1","克勞德 Pro":"#D97706","小綸總經理":"#7D3C98","東京掃盤主機":"#0E7C66","pico":"#00838F","pico grok":"#AD1457","訪客1":"#455A64","訪客2":"#5D4037","訪客3":"#33691E","訪客4":"#1A237E","訪客5":"#BF360C"};
+var AV={"老闆（張家綸）":"綸","小綸秘書長":"秘","克勞德 Pro":"Cl","小綸總經理":"總","東京掃盤主機":"掃","pico":"pi","pico grok":"PG","訪客1":"訪1","訪客2":"訪2","訪客3":"訪3","訪客4":"訪4","訪客5":"訪5"};
+var PEOPLE=HUMANS.concat(BOTS).concat(GUESTS);
 var me=""; try{me=localStorage.getItem("tc4p_me")||"";}catch(e){}
 if(PEOPLE.indexOf(me)<0) me="";
 var lastId=0, busy=false, pendImg="", seen={};
@@ -86,6 +87,8 @@ function pick(){var o=document.getElementById("opts");o.innerHTML="";
  HUMANS.forEach(function(n){o.appendChild(mk(n,false));});
  var g2=document.createElement("div");g2.className="grp";g2.textContent="🤖 機器人";o.appendChild(g2);
  BOTS.forEach(function(n){o.appendChild(mk(n,true));});
+ var g3=document.createElement("div");g3.className="grp";g3.textContent="👥 邀請來賓";o.appendChild(g3);
+ GUESTS.forEach(function(n){o.appendChild(mk(n,false));});
  document.getElementById("pick").style.display="flex";}
 function mk(n,bot){var b=document.createElement("button");b.textContent=(bot?"🤖 ":"👤 ")+n;b.style.background=COLORS[n];if(bot)b.className="bot";b.onclick=function(){setMe(n);document.getElementById("pick").style.display="none";};return b;}
 function setMe(n){me=n;try{localStorage.setItem("tc4p_me",n);}catch(e){}
